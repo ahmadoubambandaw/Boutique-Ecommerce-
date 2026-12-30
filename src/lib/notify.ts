@@ -1,6 +1,7 @@
 import "server-only";
 import { captureError, captureMessage } from "@/lib/monitoring";
 import { formatPrice } from "@/lib/utils";
+import { DELIVERY_AT_CUSTOMER_CHARGE_LABEL } from "@/lib/commerce/shipping";
 import type { Order, QuoteRequest } from "@/lib/commerce/types";
 
 /**
@@ -63,7 +64,9 @@ function orderHtml(order: Order): string {
       <tr>
         <td style="padding:2px 0;color:#666">Livraison</td>
         <td style="padding:2px 0;text-align:right">${
-          order.deliveryFee === 0 ? "Offerte" : formatPrice(order.deliveryFee, order.currency)
+          order.deliveryFee === 0
+            ? DELIVERY_AT_CUSTOMER_CHARGE_LABEL
+            : formatPrice(order.deliveryFee, order.currency)
         }</td>
       </tr>
       <tr>

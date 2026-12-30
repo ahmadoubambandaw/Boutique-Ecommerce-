@@ -10,7 +10,10 @@ import { formatPrice, cn } from "@/lib/utils";
 import { Input, Textarea } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { placeOrderAction } from "@/lib/actions/order";
-import { deliveryNeedsQuote } from "@/lib/commerce/shipping";
+import {
+  DELIVERY_AT_CUSTOMER_CHARGE_LABEL,
+  deliveryNeedsQuote,
+} from "@/lib/commerce/shipping";
 import { MOBILE_MONEY_NUMBER } from "@/lib/contact";
 import type { PaymentMethod } from "@/lib/commerce/types";
 
@@ -194,21 +197,20 @@ export default function CheckoutPage() {
               <dt className="flex items-center gap-1 text-[hsl(var(--muted-foreground))]">
                 <Truck className="h-4 w-4" /> Livraison
               </dt>
-              <dd className="tabular-nums">
-                {needsQuote ? "À confirmer" : "Offerte"}
-              </dd>
+              <dd className="tabular-nums">{DELIVERY_AT_CUSTOMER_CHARGE_LABEL}</dd>
             </div>
             <div className="flex justify-between border-t border-[hsl(var(--border))] pt-2 text-base font-semibold">
               <dt>Total</dt>
               <dd className="tabular-nums">{formatPrice(total, currency)}</dd>
             </div>
           </dl>
-          {needsQuote && (
-            <p className="text-xs text-[hsl(var(--muted-foreground))]">
-              Au-delà de 100 000 FCFA, les frais de livraison sont confirmés
-              directement avec vous après la commande.
-            </p>
-          )}
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            Les frais de livraison sont à la charge du client, réglés en
+            espèces directement au livreur selon votre zone et le volume de
+            la commande.
+            {needsQuote &&
+              " Au-delà de 100 000 FCFA, la logistique est en plus confirmée directement avec vous après la commande."}
+          </p>
 
           {error && (
             <p className="mt-3 rounded-xl bg-red-500/10 px-3 py-2 text-xs text-red-500">

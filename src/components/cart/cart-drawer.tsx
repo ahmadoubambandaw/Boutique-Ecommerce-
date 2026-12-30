@@ -85,11 +85,8 @@ export function CartDrawer() {
                 {/* Delivery status */}
                 <div className="border-b border-[hsl(var(--border))] px-5 py-4">
                   <p className="text-sm">
-                    {needsQuote ? (
-                      <strong>Frais de livraison à confirmer avec vous 📞</strong>
-                    ) : (
-                      <strong>Livraison offerte 🚚</strong>
-                    )}
+                    <strong>Frais de livraison à la charge du client 🚚</strong>
+                    {needsQuote && " — logistique confirmée par téléphone 📞"}
                   </p>
                 </div>
 
@@ -176,9 +173,8 @@ export function CartDrawer() {
                     <Price amount={subtotal} baseCurrency={currency} className="tabular-nums" />
                   </div>
                   <p className="mb-4 text-xs text-[hsl(var(--muted-foreground))]">
-                    {needsQuote
-                      ? "Frais de livraison à confirmer avec vous — "
-                      : "Livraison gratuite — "}
+                    Livraison réglée au livreur
+                    {needsQuote && " (logistique confirmée par téléphone)"} —
                     paiement à la livraison ou par mobile money.
                   </p>
                   <Button className="w-full" size="lg" onClick={checkout}>

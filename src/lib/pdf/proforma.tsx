@@ -11,6 +11,7 @@ import {
   renderToBuffer,
 } from "@react-pdf/renderer";
 import { formatPrice } from "@/lib/utils";
+import { DELIVERY_AT_CUSTOMER_CHARGE_LABEL } from "@/lib/commerce/shipping";
 
 /**
  * `Intl.NumberFormat` inserts narrow no-break spaces (U+202F) as thousands
@@ -274,9 +275,10 @@ function ProformaDocument({ data }: { data: ProformaData }) {
           <View style={styles.totalRow}>
             <Text>Frais de livraison</Text>
             <Text>
-              {data.deliveryToConfirm
-                ? "À confirmer"
+              {data.deliveryFee === 0
+                ? DELIVERY_AT_CUSTOMER_CHARGE_LABEL
                 : pdfPrice(data.deliveryFee, data.currency)}
+              {data.deliveryToConfirm ? " (logistique à confirmer)" : ""}
             </Text>
           </View>
           <View style={styles.totalRowFinal}>
