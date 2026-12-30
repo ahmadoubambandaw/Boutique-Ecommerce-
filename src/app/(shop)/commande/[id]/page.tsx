@@ -5,6 +5,7 @@ import { CheckCircle2, Download, Package, Phone, Smartphone, Truck } from "lucid
 import { getOrder } from "@/lib/commerce/repository";
 import { formatPrice } from "@/lib/utils";
 import { CONTACT, MOBILE_MONEY_NUMBER } from "@/lib/contact";
+import { DELIVERY_AT_CUSTOMER_CHARGE_LABEL } from "@/lib/commerce/shipping";
 import type { Order } from "@/lib/commerce/types";
 
 /** Build a WhatsApp message summarising the order for the merchant. */
@@ -24,7 +25,7 @@ function whatsappOrderLink(order: Order): string {
     ...lines,
     "",
     `Sous-total : ${formatPrice(order.subtotal, order.currency)}`,
-    `Livraison : ${order.deliveryFee === 0 ? "Offerte" : formatPrice(order.deliveryFee, order.currency)}`,
+    `Livraison : ${order.deliveryFee === 0 ? DELIVERY_AT_CUSTOMER_CHARGE_LABEL : formatPrice(order.deliveryFee, order.currency)}`,
     `Total : ${formatPrice(order.total, order.currency)}`,
     `Paiement : ${order.paymentMethod === "mobile_money" ? "Wave / Orange Money" : "À la livraison"}`,
     "",
@@ -174,7 +175,7 @@ export default async function OrderConfirmationPage({
             <dt className="text-[hsl(var(--muted-foreground))]">Livraison</dt>
             <dd className="tabular-nums">
               {order.deliveryFee === 0
-                ? "Offerte"
+                ? DELIVERY_AT_CUSTOMER_CHARGE_LABEL
                 : formatPrice(order.deliveryFee, order.currency)}
             </dd>
           </div>

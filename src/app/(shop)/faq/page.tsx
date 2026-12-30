@@ -17,7 +17,7 @@ const FAQ = [
   },
   {
     q: "La livraison est-elle gratuite ?",
-    a: "La livraison coûte 1 000 FCFA et devient gratuite dès 100 000 FCFA d'achat.",
+    a: "Non, les frais de livraison sont à la charge du client. Ils sont réglés en espèces directement au livreur à la réception de la commande ; le montant dépend de votre zone et du volume de la commande. Au-delà de 100 000 FCFA d'achat, la logistique de livraison est en plus confirmée directement avec vous par téléphone.",
   },
   {
     q: "Quels moyens de paiement acceptez-vous ?",

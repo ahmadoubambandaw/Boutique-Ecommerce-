@@ -9,7 +9,10 @@ import { useCart } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { deliveryNeedsQuote } from "@/lib/commerce/shipping";
+import {
+  DELIVERY_AT_CUSTOMER_CHARGE_LABEL,
+  deliveryNeedsQuote,
+} from "@/lib/commerce/shipping";
 
 export default function CartPage() {
   const router = useRouter();
@@ -133,9 +136,7 @@ export default function CartPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-[hsl(var(--muted-foreground))]">Livraison</dt>
-              <dd className="tabular-nums">
-                {needsQuote ? "À confirmer" : "Offerte"}
-              </dd>
+              <dd className="tabular-nums">{DELIVERY_AT_CUSTOMER_CHARGE_LABEL}</dd>
             </div>
             <div className="flex justify-between border-t border-[hsl(var(--border))] pt-2 text-base font-semibold">
               <dt>Total estimé</dt>
@@ -144,12 +145,13 @@ export default function CartPage() {
               </dd>
             </div>
           </dl>
-          {needsQuote && (
-            <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
-              Au-delà de 100 000 FCFA, les frais de livraison sont confirmés
-              directement avec vous après la commande.
-            </p>
-          )}
+          <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+            Les frais de livraison sont à la charge du client, réglés en
+            espèces directement au livreur selon votre zone et le volume de
+            la commande.
+            {needsQuote &&
+              " Au-delà de 100 000 FCFA, la logistique est en plus confirmée directement avec vous après la commande."}
+          </p>
           <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
             Paiement à la livraison ou par mobile money (Wave / Orange Money).
           </p>

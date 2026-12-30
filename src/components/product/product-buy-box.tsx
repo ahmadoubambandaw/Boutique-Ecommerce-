@@ -281,7 +281,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
         className="flex items-center gap-2 rounded-2xl border border-[hsl(var(--border))] p-4 text-sm text-[hsl(var(--muted-foreground))]"
       >
         <Truck className="h-5 w-5 shrink-0" />
-        Paiement à la livraison · Livraison offerte sous 100 000 FCFA
+        Paiement à la livraison · Frais de livraison à la charge du client
       </motion.div>
     </div>
   );
